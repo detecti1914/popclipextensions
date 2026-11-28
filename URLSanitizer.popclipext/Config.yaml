@@ -1,9 +1,11 @@
 name: URL Sanitizer
 identifier: com.bobby.url-sanitizer
-description: Remove tracking parameters and embedded Chinese characters from URLs.
+description: Clean tracking parameters, unwrap redirects, unshorten links, and strip embedded Chinese characters from URLs.
 icon: iconify:mdi:link-variant-remove
 popclip version: 4225
 requirements:
   - text
-regex: https?://\S+
+entitlements:
+  - network
+captureHtml: true
 javaScriptFile: sanitize.js

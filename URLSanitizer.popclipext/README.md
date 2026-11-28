@@ -1,8 +1,11 @@
 # URL Sanitizer
 
 A PopClip extension that:
-1. Strips embedded Chinese / zero-width characters from URLs (e.g. `https://p删an.baidu.co删m/s/1Hh删GMo6MJ2elXS删ReXoWupPA?pwd=6666` → `https://pan.baidu.com/s/1HhGMo6MJ2elXSReXoWupPA?pwd=6666`).
-2. Removes tracking and promotional query parameters (`utm_*`, `fbclid`, `gclid`, Bilibili `spm_id_from`/`vd_source`, YouTube `si`, Taobao/JD/Zhihu/Xiaohongshu/WeChat/Amazon tracking params, etc.) while preserving functional parameters (`pwd`, `v`, `list`, `t`, `p`, `__biz`, `mid`, `idx`, `sn`, `xsec_token`, etc.).
+1. Strips embedded Chinese / zero-width characters, normalizes `ht删tps://` / `hxxps://` and full-width punctuation, and recognizes common scheme-less domains.
+2. Unwraps redirect wrappers (`link.zhihu.com`, `link.juejin.cn`, `link.csdn.net`, `google.com/url`, `l.facebook.com`, `c.pc.qq.com`, `weibo.cn/sinaurl`, etc.).
+3. Unshortens short links (`b23.tv`, `xhslink.com`, `t.co`, `bit.ly`, `v.douyin.com`, `tb.cn`, `amzn.to`, etc.) before cleaning.
+4. Removes tracking parameters and hash clutter (`#wechat_redirect`, `#/?utm_*`), and applies whitelist mode to Taobao/Tmall/JD/Amazon/Bilibili/YouTube/WeChat article URLs while keeping functional parameters (`pwd`, `v`, `list`, `t`, `p`, `__biz`, `mid`, `idx`, `sn`, `xsec_token`, etc.).
+5. Supports `Command ⌘`-click to open the cleaned URL directly and extracts hyperlinks from HTML selections.
 
 ## Installation
 
